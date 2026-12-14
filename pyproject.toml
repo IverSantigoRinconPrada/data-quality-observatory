@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-quality-observatory"
+version = "0.1.0"
+description = "Data-quality suite runner, profiler, drift detector and lineage tracker with SQLite run history, FastMCP tools and a formatted Excel report."
+readme = "README.md"
+license = "MIT"
+authors = [
+  { name = "Iver Santiago Rincon Prada" },
+]
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.0",
+  "openpyxl>=3.1",
+  "fastmcp>=2.0",
+]
+keywords = ["mcp", "fastmcp", "data-quality", "data-profiling", "drift-detection", "lineage", "expectations", "pandas", "agent-skill"]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+dq-observatory = "dq_observatory.cli:main"
+dq-observatory-mcp = "dq_observatory.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
