@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.iversantigorinconprada/data-quality-observatory",
+  "title": "Data Quality Observatory",
+  "description": "Profile datasets, run expectation suites, detect drift and track lineage deterministically.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/IverSantigoRinconPrada/data-quality-observatory",
+  "repository": {
+    "url": "https://github.com/IverSantigoRinconPrada/data-quality-observatory",
+    "source": "github",
+    "id": "1496908617"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "data-quality-observatory",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -27,6 +27,7 @@ dev = [
 [project.scripts]
 dq-observatory = "dq_observatory.cli:main"
 dq-observatory-mcp = "dq_observatory.mcp_server:main"
+data-quality-observatory = "dq_observatory.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
