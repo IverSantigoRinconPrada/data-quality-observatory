@@ -30,10 +30,21 @@ import pandas as pd
 
 
 def load_suite(path: str | Path) -> dict:
-    """Load and minimally validate a suite JSON file."""
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    if "columns" not in data:
-        raise ValueError(f"Suite {path} must contain a 'columns' object")
+    """Load and minimally validate a suite JSON file.
+
+    Raises a clear ``FileNotFoundError`` for a missing file and a clear
+    ``ValueError`` (naming the file) for malformed JSON or a JSON document
+    that is not an object with a ``columns`` object.
+    """
+    suite_path = Path(path)
+    if not suite_path.is_file():
+        raise FileNotFoundError(f"Suite file not found: {suite_path}")
+    try:
+        data = json.loads(suite_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Malformed suite JSON in {suite_path}: {exc}") from exc
+    if not isinstance(data, dict) or not isinstance(data.get("columns"), dict):
+        raise ValueError(f"Suite {suite_path} must contain a 'columns' object")
     return data
 
 

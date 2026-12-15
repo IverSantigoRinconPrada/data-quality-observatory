@@ -21,8 +21,11 @@ TV_FAIL, TV_WARN = 0.30, 0.15
 def _as_frame(obj: Any) -> pd.DataFrame:
     if isinstance(obj, pd.DataFrame):
         return obj
-    if isinstance(obj, (str, Path)) and Path(obj).exists():
-        return read_table(obj)
+    if isinstance(obj, (str, Path)):
+        path = Path(obj)
+        if path.exists():
+            return read_table(path)
+        raise FileNotFoundError(f"Dataset file not found: {path}")
     raise TypeError("expected a pandas DataFrame or a path to a .csv/.xlsx file")
 
 

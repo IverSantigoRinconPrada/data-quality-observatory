@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -26,7 +27,7 @@ class RunStore:
         return conn
 
     def _init_db(self) -> None:
-        with self._connect() as conn:
+        with closing(self._connect()) as conn, conn:
             conn.execute(
                 """
                 CREATE TABLE IF NOT EXISTS dq_runs (
@@ -58,7 +59,7 @@ class RunStore:
         """Save one run plus its checks; returns the new ``run_id``."""
         summary = summary or {}
         ts = ts or _now()
-        with self._connect() as conn:
+        with closing(self._connect()) as conn, conn:
             cursor = conn.execute(
                 "INSERT INTO dq_runs (ts, dataset, verdict, summary_json) VALUES (?, ?, ?, ?)",
                 (ts, str(dataset), str(verdict), json.dumps(summary, default=str)),
@@ -88,7 +89,7 @@ class RunStore:
 
     def list_runs(self, limit: int = 20) -> list[dict]:
         """Most recent runs first, with parsed summary JSON."""
-        with self._connect() as conn:
+        with closing(self._connect()) as conn, conn:
             rows = conn.execute(
                 "SELECT run_id, ts, dataset, verdict, summary_json FROM dq_runs "
                 "ORDER BY run_id DESC LIMIT ?",
@@ -107,7 +108,7 @@ class RunStore:
 
     def get_run(self, run_id: int) -> dict | None:
         """Return one run with its checks, or None if it does not exist."""
-        with self._connect() as conn:
+        with closing(self._connect()) as conn, conn:
             row = conn.execute(
                 "SELECT run_id, ts, dataset, verdict, summary_json FROM dq_runs WHERE run_id = ?",
                 (int(run_id),),
@@ -138,7 +139,7 @@ class RunStore:
         }
 
     def count_runs(self) -> int:
-        with self._connect() as conn:
+        with closing(self._connect()) as conn, conn:
             row = conn.execute("SELECT COUNT(*) AS n FROM dq_runs").fetchone()
         return int(row["n"])
 

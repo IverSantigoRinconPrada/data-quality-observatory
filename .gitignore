@@ -6,7 +6,10 @@ __pycache__/
 build/
 dist/
 *.db
+*.sqlite
+*.sqlite3
 *.xlsx
 .env
+.DS_Store
 examples/data/*.csv
 examples/data/*.json

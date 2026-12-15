@@ -70,7 +70,9 @@ def profile_dataframe(df: pd.DataFrame) -> dict:
             counts = series.dropna().value_counts().head(5)
             for value, count in counts.items():
                 top.append({"value": _jsonable(value), "count": int(count)})
-        except Exception:
+        except (TypeError, ValueError):
+            # e.g. unhashable cell values cannot be counted; report no tops
+            # rather than crashing the whole profile.
             top = []
         profiles[str(col)] = {
             "dtype": str(series.dtype),
